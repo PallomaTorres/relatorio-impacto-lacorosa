@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Relatório de Impacto</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+
+body{
+font-family: Arial, Helvetica, sans-serif;
+background:#f5f7fb;
+margin:0;
+padding:0;
+}
+
+header{
+background:#1f2a44;
+color:white;
+padding:20px;
+text-align:center;
+}
+
+.container{
+padding:30px;
+max-width:1200px;
+margin:auto;
+}
+
+.filters{
+display:flex;
+gap:15px;
+margin-bottom:30px;
+}
+
+select{
+padding:10px;
+border-radius:6px;
+border:1px solid #ccc;
+}
+
+.cards{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:20px;
+margin-bottom:40px;
+}
+
+.card{
+padding:20px;
+border-radius:10px;
+color:white;
+font-size:20px;
+}
+
+.pacientes{background:#4e73df;}
+.jovens{background:#1cc88a;}
+.alunos{background:#36b9cc;}
+.atendimentos{background:#f6c23e;}
+.compradores{background:#e74a3b;}
+.visitantes{background:#6f42c1;}
+
+.team{
+display:grid;
+grid-template-columns:repeat(5,1fr);
+gap:15px;
+margin-bottom:40px;
+}
+
+.team-card{
+padding:15px;
+border-radius:8px;
+color:white;
+text-align:center;
+}
+
+.voluntarios{background:#2ecc71;}
+.teens{background:#3498db;}
+.interna{background:#9b59b6;}
+.paga{background:#e67e22;}
+.cedida{background:#e74c3c;}
+
+.chart-container{
+background:white;
+padding:20px;
+border-radius:10px;
+margin-bottom:40px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>Relatório de Impacto</h1>
+<p>Dashboard Estratégico</p>
+</header>
+
+<div class="container">
+
+<div class="filters">
+
+<select>
+<option>Área responsável</option>
+<option>Educação</option>
+<option>Saúde</option>
+<option>Eventos</option>
+</select>
+
+<select>
+<option>Projeto</option>
+<option>Celebrando a Vida</option>
+<option>Força na Peruca</option>
+<option>Oficinas</option>
+</select>
+
+<select>
+<option>Projeto específico</option>
+<option>Evento</option>
+<option>Campanha</option>
+<option>Workshop</option>
+</select>
+
+</div>
+
+<h2>Impacto por público</h2>
+
+<div class="cards">
+
+<div class="card pacientes">
+Pacientes<br>
+<strong>1200</strong>
+</div>
+
+<div class="card jovens">
+Jovens<br>
+<strong>850</strong>
+</div>
+
+<div class="card alunos">
+Alunos<br>
+<strong>600</strong>
+</div>
+
+<div class="card atendimentos">
+Atendimentos<br>
+<strong>2400</strong>
+</div>
+
+<div class="card compradores">
+Compradores<br>
+<strong>300</strong>
+</div>
+
+<div class="card visitantes">
+Visitantes<br>
+<strong>5000</strong>
+</div>
+
+</div>
+
+<h2>Equipe envolvida</h2>
+
+<div class="team">
+
+<div class="team-card voluntarios">
+Voluntários<br>
+<strong>180</strong>
+</div>
+
+<div class="team-card teens">
+Voluntários Teens<br>
+<strong>45</strong>
+</div>
+
+<div class="team-card interna">
+Equipe interna<br>
+<strong>12</strong>
+</div>
+
+<div class="team-card paga">
+Equipe paga<br>
+<strong>18</strong>
+</div>
+
+<div class="team-card cedida">
+Equipe cedida<br>
+<strong>6</strong>
+</div>
+
+</div>
+
+<div class="chart-container">
+<h3>Impacto por projeto</h3>
+<canvas id="chart1"></canvas>
+</div>
+
+<div class="chart-container">
+<h3>Impacto por área</h3>
+<canvas id="chart2"></canvas>
+</div>
+
+</div>
+
+<script>
+
+new Chart(document.getElementById("chart1"),{
+type:'bar',
+data:{
+labels:["Celebrando a Vida","Força na Peruca","Oficinas"],
+datasets:[{
+label:"Pessoas impactadas",
+data:[4500,3200,2100],
+backgroundColor:["#4e73df","#1cc88a","#36b9cc"]
+}]
+}
+});
+
+new Chart(document.getElementById("chart2"),{
+type:'pie',
+data:{
+labels:["Educação","Saúde","Eventos"],
+datasets:[{
+data:[3000,4000,2800],
+backgroundColor:["#f6c23e","#e74a3b","#6f42c1"]
+}]
+}
+});
+
+</script>
+
+</body>
+</html>
